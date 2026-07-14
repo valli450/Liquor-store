@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wine Basket &amp; Spirits — Brighton, Boston · We Deliver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f0709;          /* near-black bordeaux, the dim shop */
+    --wine:#2a0e15;
+    --wine-2:#4a1420;
+    --gold:#d0a13a;         /* bourbon gold */
+    --gold-soft:#e6c987;
+    --cream:#f3ead6;        /* label paper */
+    --cream-dim:#c9bda6;
+    --green:#2f4a3c;        /* bottle green */
+    --tag:#f4efe2;
+    --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Inter';font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;font-size:.72rem;color:var(--gold);
+  }
+  .display{font-family:'Fraunces',serif;font-weight:900;line-height:.98;letter-spacing:-.01em}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(15,7,9,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(208,161,58,.18);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brandmark{font-family:'Fraunces';font-weight:900;font-size:1.15rem;letter-spacing:-.01em}
+  .brandmark span{color:var(--gold)}
+  .call-chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--gold);color:var(--ink);
+    font-weight:600;font-size:.9rem;text-decoration:none;
+    padding:9px 16px;border-radius:999px;transition:transform .15s ease,background .2s;
+  }
+  .call-chip:hover{transform:translateY(-1px);background:var(--gold-soft)}
+  .call-chip:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 72px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 85% -10%, rgba(74,20,32,.9), transparent 60%),
+      radial-gradient(90% 70% at 0% 110%, rgba(47,74,60,.4), transparent 55%),
+      var(--ink);
+    z-index:-2;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.06;
+    background-image:linear-gradient(90deg,var(--cream) 1px,transparent 1px);
+    background-size:44px 100%;
+  }
+  .hero .open{
+    display:inline-flex;align-items:center;gap:9px;font-size:.82rem;
+    color:var(--cream-dim);margin-bottom:22px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:#57c96a;box-shadow:0 0 0 4px rgba(87,201,106,.18);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(87,201,106,0)}}
+  h1.hero-title{
+    font-size:clamp(3rem,9vw,6.6rem);max-width:12ch;margin:.1em 0 .35em;
+  }
+  h1.hero-title em{font-style:italic;font-weight:400;color:var(--gold-soft)}
+  .lede{font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:46ch;color:var(--cream-dim)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-weight:600;padding:15px 26px;border-radius:12px;font-size:1rem;
+    transition:transform .15s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(243,234,214,.28);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .hero-meta{margin-top:44px;display:flex;flex-wrap:wrap;gap:28px 40px;font-size:.9rem;color:var(--cream-dim)}
+  .hero-meta strong{display:block;color:var(--cream);font-family:'Fraunces';font-weight:600;font-size:1.05rem}
+
+  /* ---------- shelf tags (signature) ---------- */
+  .shelf{padding:78px 0 62px;background:linear-gradient(180deg,transparent,rgba(74,20,32,.25))}
+  .shelf h2{font-size:clamp(1.9rem,4.5vw,3rem);max-width:14ch;margin-bottom:10px}
+  .shelf .sub{color:var(--cream-dim);max-width:44ch;margin-bottom:44px}
+  .tags{display:flex;flex-wrap:wrap;gap:26px 30px}
+  .tag{
+    position:relative;background:var(--tag);color:#161010;
+    padding:20px 22px 18px;border-radius:4px;min-width:190px;flex:1 1 190px;max-width:230px;
+    box-shadow:var(--shadow);transform:rotate(var(--r,-2deg));
+    transition:transform .2s ease;
+  }
+  .tag:nth-child(2n){--r:1.6deg}
+  .tag:nth-child(3n){--r:-1deg}
+  .tag:hover{transform:rotate(0) translateY(-4px)}
+  .tag::before{ /* pin hole */
+    content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:11px;height:11px;border-radius:50%;background:#161010;opacity:.25;
+  }
+  .tag .name{font-family:'Inter';font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#5a4a2e;margin:14px 0 2px}
+  .tag .price{font-family:'Permanent Marker',cursive;font-size:2.5rem;line-height:1;color:#8a1522}
+  .tag .unit{font-family:'Permanent Marker',cursive;font-size:.95rem;color:#3a2f22;margin-top:4px}
+  .shelf .fine{margin-top:30px;font-size:.82rem;color:var(--cream-dim)}
+
+  /* ---------- categories ---------- */
+  .cats{padding:82px 0}
+  .cats h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:8px}
+  .cats .sub{color:var(--cream-dim);margin-bottom:46px;max-width:50ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{
+    border:1px solid rgba(243,234,214,.14);border-radius:16px;padding:26px 24px;
+    background:linear-gradient(180deg,rgba(243,234,214,.04),transparent);
+    transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .card .num{font-family:'Fraunces';font-weight:600;color:var(--gold);font-size:.9rem}
+  .card h3{font-family:'Fraunces';font-weight:600;font-size:1.35rem;margin:10px 0 8px}
+  .card p{font-size:.92rem;color:var(--cream-dim)}
+  .rare{
+    margin-top:26px;border-radius:16px;padding:28px 26px;
+    background:linear-gradient(120deg,var(--wine-2),var(--wine));
+    border:1px solid rgba(208,161,58,.35);display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  }
+  .rare h3{font-family:'Fraunces';font-weight:900;font-size:1.5rem}
+  .rare p{color:var(--gold-soft);max-width:42ch;font-size:.95rem;margin-top:6px}
+
+  /* ---------- deliver band ---------- */
+  .deliver{padding:74px 0;text-align:center;background:var(--green);position:relative;overflow:hidden}
+  .deliver::before{content:"";position:absolute;inset:0;opacity:.08;background-image:radial-gradient(var(--cream) 1px,transparent 1px);background-size:22px 22px}
+  .deliver .eyebrow{color:var(--gold-soft)}
+  .deliver h2{font-size:clamp(2.1rem,6vw,4rem);margin:12px auto 16px;max-width:16ch}
+  .deliver p{color:rgba(243,234,214,.8);max-width:40ch;margin:0 auto 30px}
+
+  /* ---------- visit ---------- */
+  .visit{padding:82px 0}
+  .visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+  .visit h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:26px}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(243,234,214,.12)}
+  .info-row:last-child{border-bottom:1px solid rgba(243,234,214,.12)}
+  .info-row .k{font-family:'Inter';font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--gold);min-width:96px;padding-top:3px}
+  .info-row .v{font-size:1.02rem}
+  .info-row .v a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold)}
+  .mapcard{
+    border-radius:20px;overflow:hidden;border:1px solid rgba(243,234,214,.14);
+    background:linear-gradient(180deg,rgba(243,234,214,.05),transparent);padding:30px;
+  }
+  .mapcard .addr{font-family:'Fraunces';font-weight:600;font-size:1.5rem;line-height:1.25}
+  .mapcard .btn{margin-top:22px;width:100%;justify-content:center}
+  iframe.map{width:100%;height:220px;border:0;border-radius:14px;margin-top:22px;filter:grayscale(.3) contrast(1.05)}
+
+  /* ---------- footer ---------- */
+  footer{padding:52px 0 40px;border-top:1px solid rgba(208,161,58,.18);text-align:center}
+  footer .brandmark{font-size:1.4rem;margin-bottom:10px}
+  footer p{color:var(--cream-dim);font-size:.85rem}
+  .drink{margin-top:18px;font-size:.72rem;color:rgba(201,189,166,.55);letter-spacing:.04em}
+
+  @media (max-width:760px){
+    .visit-grid{grid-template-columns:1fr;gap:34px}
+    .hero{padding:64px 0 52px}
+    .topbar .brandmark span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandmark">Wine Basket <span>&amp; Spirits</span></div>
+      <a class="call-chip" href="tel:+16177824772">📞 (617) 782-4772</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="open"><span class="dot"></span> Open now · 1441 Commonwealth Ave, Brighton</div>
+      <p class="eyebrow">Neighborhood bottle shop · Boston, MA</p>
+      <h1 class="hero-title display">Wine, whiskey &amp; cold beer — <em>at your door.</em></h1>
+      <p class="lede">A packed little shop on Comm Ave with the everyday bottles, the cold six-packs, and the hard-to-find pours. Call it in, we deliver.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="tel:+16177824772">Call to order &amp; deliver</a>
+        <a class="btn btn-ghost" href="#visit">Get directions</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>We deliver</strong>Local drop-off, Brighton &amp; Allston</div>
+        <div><strong>Wine · Spirits · Beer</strong>Hundreds of bottles in stock</div>
+        <div><strong>Rare &amp; allocated</strong>Ask what just came in</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHELF TAGS — signature -->
+  <section class="shelf">
+    <div class="wrap">
+      <p class="eyebrow">On the shelf right now</p>
+      <h2 class="display">Marker prices, no markup games.</h2>
+      <p class="sub">A few of this week's tags. Prices change with the case — call and we'll tell you what's on the floor.</p>
+      <div class="tags">
+        <div class="tag"><div class="name">Tito's Handmade Vodka</div><div class="price">$29.99</div><div class="unit">1.75 L</div></div>
+        <div class="tag"><div class="name">Corona Extra</div><div class="price">$31</div><div class="unit">24-pack</div></div>
+        <div class="tag"><div class="name">Corona Extra</div><div class="price">$16.99</div><div class="unit">12-pack</div></div>
+        <div class="tag"><div class="name">Shiner Juicy IPA</div><div class="price">$8.99</div><div class="unit">6-pack</div></div>
+        <div class="tag"><div class="name">Malibu Rum</div><div class="price">$16.99</div><div class="unit">750 mL</div></div>
+      </div>
+      <p class="fine">Prices shown are recent in-store tags and may vary. Must be 21+. Please drink responsibly.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cats">
+    <div class="wrap">
+      <p class="eyebrow">What's in the aisles</p>
+      <h2 class="display">Everything for the night.</h2>
+      <p class="sub">From a Tuesday bottle of red to the good stuff for a celebration — and a wall of cold beer and seltzer by the door.</p>
+      <div class="grid">
+        <div class="card"><div class="num">Wine</div><h3>Red, white &amp; bubbly</h3><p>Everyday drinking bottles to something worth uncorking. Ask for a pairing.</p></div>
+        <div class="card"><div class="num">Whiskey</div><h3>Bourbon &amp; Scotch</h3><p>House pours to single malts like Macallan 18 — and the occasional allocated bottle.</p></div>
+        <div class="card"><div class="num">Spirits</div><h3>Vodka, rum &amp; more</h3><p>Tito's, Smirnoff, Malibu, RumChata and the full back bar in every size.</p></div>
+        <div class="card"><div class="num">Beer</div><h3>Cold &amp; ready</h3><p>Corona, Shiner, local IPAs, White Claw variety packs — pulled cold from the cooler.</p></div>
+      </div>
+      <div class="rare">
+        <div>
+          <h3 class="display">Ask about rare &amp; allocated bottles</h3>
+          <p>We get limited pours through the door — from Old Rip Van Winkle to short-run single malts. Call and we'll tell you what's in the case.</p>
+        </div>
+        <a class="btn btn-gold" href="tel:+16177824772">Ask what's in stock</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVER -->
+  <section class="deliver">
+    <div class="wrap">
+      <p class="eyebrow">We deliver</p>
+      <h2 class="display">Don't feel like leaving? We'll bring it.</h2>
+      <p>Give us a call, tell us what you need, and we'll run it over to you in Brighton and Allston.</p>
+      <a class="btn btn-gold" href="tel:+16177824772">📞 (617) 782-4772</a>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow">Find us</p>
+          <h2 class="display">On Comm Ave, by the B line.</h2>
+          <div class="info-row"><div class="k">Address</div><div class="v">1441 Commonwealth Avenue<br>Boston, MA 02135</div></div>
+          <div class="info-row"><div class="k">Phone</div><div class="v"><a href="tel:+16177824772">(617) 782-4772</a></div></div>
+          <div class="info-row"><div class="k">Hours</div><div class="v">Open 7 days — call for today's hours</div></div>
+          <div class="info-row"><div class="k">Delivery</div><div class="v">Local delivery available — call to order</div></div>
+        </div>
+        <div class="mapcard">
+          <div class="addr">1441 Commonwealth Ave<br>Brighton, Boston</div>
+          <iframe class="map" loading="lazy" title="Map to Wine Basket &amp; Spirits"
+            src="https://www.google.com/maps?q=1441+Commonwealth+Avenue+Boston+MA+02135&output=embed"></iframe>
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=1441+Commonwealth+Avenue+Boston+MA+02135" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brandmark">Wine Basket <span style="color:var(--gold)">&amp; Spirits</span></div>
+      <p>1441 Commonwealth Avenue, Boston, MA 02135 · (617) 782-4772 · We Deliver</p>
+      <p class="drink">You must be 21+ to purchase. Please drink responsibly. Don't drink and drive.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
